@@ -49,6 +49,13 @@
   border-radius: 5px;
 }
 
+.cart-item-button-dec{
+    background-color: red;
+}
+.cart-item-button-inc{
+    background-color: green;
+}
+
 .cart-item-quantity-value {
   font-size: 16px;
   font-weight: bold;
@@ -73,12 +80,7 @@
 .cart-item-delete:hover {
   background-color: #cc0000;
 }
-/* .cart-item-button-dec{
-  background-color: red;
-}
-.cart-item-button-inc{
-  background-color: green;
-} */
+
 @media (max-width: 768px) {
   .cart-item {
     flex-direction: column; /* Change flex direction to stack items vertically */

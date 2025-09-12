@@ -5,6 +5,8 @@ import CartItem from './CartItem';
 import { addItem } from './CartSlice'; // adjust path according to your project
 
 function ProductList({ onHomeClick }) {
+    const dispatch = useDispatch();
+    const cartItems = useSelector((state) => state.cart.items);
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
     const [addedToCart, setAddedToCart] = useState({});  // Track products added to cart

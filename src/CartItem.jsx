@@ -18,35 +18,30 @@ const CartItem = ({ onContinueShopping }) => {
  
   };
 
-  const handleContinueShopping = (e) => {
-    e.preventDefault();
-    onContinueShopping(); // Call parent function to return to plant listing
-   
-  };
-
   const handleCheckoutShopping = (e) => {
     alert('Functionality to be added for future reference');
   };
 
   const handleIncrement = (item) => {
+    const currentItem = cart.find(cartItem => cartItem.name === item.name);
+    if (!currentItem) return;
     dispatch(updateQuantity({ 
-        name: item.name, 
-        quantity: item.quantity + 1 
-      }));
+       name: item.name, 
+       quantity: currentItem.quantity + 1 
+    }));
   };
 
   const handleDecrement = (item) => {
-    if (item.quantity > 1) {
-        // Reduce quantity by 1
+    const currentItem = cart.find(cartItem => cartItem.name === item.name);
+    if (!currentItem) return;
+    if (currentItem.quantity > 1) {
         dispatch(updateQuantity({ 
           name: item.name, 
-          quantity: item.quantity - 1 
+          quantity: currentItem.quantity - 1 
         }));
-      } else {
-        // Remove the item from the cart if quantity would drop to 0
+    } else {
         dispatch(removeItem(item.name));
-      }
-   
+    }
   };
 
   const handleRemove = (item) => {
