@@ -274,7 +274,30 @@ function ProductList({ onHomeClick }) {
             </div>
             {!showCart ? (
                 <div className="product-grid">
+                    {plantsArray.map((category, catIndex) => (
+                    <div key={catIndex} className="plant-category">
+                        {/* Category Heading */}
+                        <div className="plant_heading">
+                            <h2>{category.category}</h2>
+                        </div>
 
+                        {/* List of Plants */}
+                        <div className="product-list">
+                            {category.plants.map((plant, index) => (
+                            <div className="product-card" key={index}>
+                                <img
+                                src={plant.image}
+                                alt={plant.name}
+                                className="product-image"/>
+                                <h2 className="product-title">{plant.name}</h2>
+                                <p>{plant.description}</p>
+                                <p className="product-price">{plant.cost}</p>
+                                <button className="product-button">Add to Cart</button>
+                            </div>
+                        ))}
+                        </div>
+                    </div>
+                    ))}
 
                 </div>
             ) : (
